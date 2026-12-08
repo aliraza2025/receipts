@@ -76,13 +76,17 @@ Broad libraries such as [phuryn/pm-skills](https://github.com/phuryn/pm-skills) 
 
 ```bash
 python3 scripts/validate.py
+python3 -m unittest discover -s tests -v
+bash -n install.sh
 ```
 
 Checks frontmatter, name rules, description length, file size, and that no skill contains an em dash. CI runs it on every push.
 
 ## Contributing
 
-Issues and pull requests are welcome, especially worked examples from real (non-confidential) projects. Every example must be either real and sourced, or clearly labeled as illustrative. That is the whole point of the repo.
+Maintained by [Ali Raza](https://github.com/aliraza2025). Start with the [contribution guide](CONTRIBUTING.md) and [roadmap](ROADMAP.md). Reproducible failures, compatibility reports, and worked examples are welcome. Every example must be public and sourced, or explicitly synthetic. Issue and PR templates capture evidence and observed behavior.
+
+Repository checks cover structure and utility behavior. They do not measure whether a model follows these skills, prevent hallucinations, or establish downstream adoption. See [releases](https://github.com/aliraza2025/receipts/releases) for versioned changes.
 
 ## License
 

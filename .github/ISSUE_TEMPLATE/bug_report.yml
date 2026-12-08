@@ -1,0 +1,24 @@
+name: Reproducible problem
+description: Report a skill, installer, or utility failure with evidence.
+body:
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment and reproduction
+      description: Name the agent/model version if relevant, OS, skill, and exact command or prompt. Remove secrets and private paths.
+    validations:
+      required: true
+  - type: textarea
+    id: input
+    attributes:
+      label: Input and available evidence
+      description: Use public or explicitly synthetic material. Include the smallest example that reproduces the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed behavior
+      description: Include actual output, explain what should differ, and disclose manual edits. Do not include private customer data.
+    validations:
+      required: true

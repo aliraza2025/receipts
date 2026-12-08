@@ -11,6 +11,14 @@ from statistics import NormalDist
 
 
 def per_arm(baseline: float, mde: float, alpha: float = 0.05, power: float = 0.80) -> int:
+    if not all(math.isfinite(value) for value in (baseline, mde, alpha, power)):
+        raise ValueError("all inputs must be finite")
+    if mde == 0:
+        raise ValueError("mde must be nonzero (an absolute difference in proportions)")
+    if not 0 < alpha < 1:
+        raise ValueError("alpha must be between 0 and 1")
+    if not 0.5 < power < 1:
+        raise ValueError("power must be greater than 0.5 and less than 1")
     p1 = baseline
     p2 = baseline + mde
     if not (0 < p1 < 1 and 0 < p2 < 1):
@@ -33,7 +41,10 @@ def main() -> None:
     parser.add_argument("--power", type=float, default=0.80, help="statistical power")
     args = parser.parse_args()
 
-    n = per_arm(args.baseline, args.mde, args.alpha, args.power)
+    try:
+        n = per_arm(args.baseline, args.mde, args.alpha, args.power)
+    except ValueError as exc:
+        parser.error(str(exc))
     print(f"per arm: {n} (two-sided alpha {args.alpha}, power {args.power:.2f})")
     print("label this a planning assumption until a pilot gives a real baseline")
 

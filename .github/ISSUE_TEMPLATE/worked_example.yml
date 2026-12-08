@@ -1,0 +1,17 @@
+name: Worked example or compatibility report
+description: Propose a sourced example or a reproducible agent compatibility check.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and proposed example
+      description: Which roadmap item or user problem does this address?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence and scope
+      description: Link public sources or label synthetic inputs. For compatibility reports, name the OS, agent/model version, commands, and observed output. Distinguish a proposed result from a measured one.
+    validations:
+      required: true
